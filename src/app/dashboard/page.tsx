@@ -1,12 +1,14 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import { useRouter } from 'next/navigation';
 import { Dumbbell, Apple, TrendingUp, Calendar, User, Settings, LogOut, ChevronRight, Play, Clock, Flame, Target, Award, RefreshCw, Menu, X, Video } from 'lucide-react';
 
 export default function Dashboard() {
   const [activeTab, setActiveTab] = useState<'overview' | 'workouts' | 'meals' | 'progress'>('overview');
   const [userProfile, setUserProfile] = useState<any>(null);
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const router = useRouter();
 
   useEffect(() => {
     const profile = localStorage.getItem('userProfile');
@@ -14,6 +16,11 @@ export default function Dashboard() {
       setUserProfile(JSON.parse(profile));
     }
   }, []);
+
+  const handleLogout = () => {
+    localStorage.removeItem('userProfile');
+    router.push('/');
+  };
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100">
@@ -127,7 +134,7 @@ export default function Dashboard() {
           </button>
           
           <button 
-            onClick={() => window.location.href = '/'}
+            onClick={handleLogout}
             className="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-red-600 hover:bg-red-50 transition"
           >
             <LogOut className="w-5 h-5" />
